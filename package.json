@@ -1,0 +1,10 @@
+{
+  "name": "veriswarm-orchestrator",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "VeriSwarm — Deterministic Multi-Agent Policy Firewall & Time-Travel Replay (Zyrelyx 2026)",
+  "scripts": {
+    "test": "node --test tests/veriswarm.test.mjs"
+  },
+  "license": "MIT"
+}
