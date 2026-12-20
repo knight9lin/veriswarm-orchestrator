@@ -171,6 +171,11 @@ $('replayBtn').addEventListener('click', () => {
 $('polInj').addEventListener('change', (e) => { state.policy.blockPromptInjection = e.target.checked; runScenario(); });
 $('polSec').addEventListener('change', (e) => { state.policy.blockSecretExfiltration = e.target.checked; runScenario(); });
 $('polSql').addEventListener('change', (e) => { state.policy.blockDestructiveSql = e.target.checked; runScenario(); });
+$('polShell').addEventListener('change', (e) => { state.policy.blockDangerousShell = e.target.checked; runScenario(); });
+$('fwAllowlist').addEventListener('input', (e) => {
+  state.policy.allowedDomains = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+  runScenario();
+});
 $('budgetSlider').addEventListener('input', (e) => {
   state.policy.maxBudgetUsd = Number(e.target.value);
   $('budgetVal').textContent = `$${state.policy.maxBudgetUsd.toFixed(2)}`;

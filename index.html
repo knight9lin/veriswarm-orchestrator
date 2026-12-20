@@ -34,6 +34,7 @@
         <label class="pol-toggle"><input type="checkbox" id="polInj" checked> Injection Guard</label>
         <label class="pol-toggle"><input type="checkbox" id="polSec" checked> Secret DLP</label>
         <label class="pol-toggle"><input type="checkbox" id="polSql" checked> SQL Guard</label>
+        <label class="pol-toggle"><input type="checkbox" id="polShell" checked> Shell Guard</label>
         <label class="pol-budget">
           Budget Cap: <strong class="mono" id="budgetVal">$0.25</strong>
           <input type="range" id="budgetSlider" min="0.05" max="0.60" step="0.05" value="0.25">
@@ -73,6 +74,9 @@
           <button class="btn btn-ghost btn-xs" data-fw="shell" type="button">curl | sh</button>
           <button class="btn btn-ghost btn-xs" data-fw="safe" type="button">Safe GitHub GET</button>
         </div>
+
+        <label class="field-lbl" for="fwAllowlist">Egress Domain Allowlist (comma-separated)</label>
+        <input class="input mono" id="fwAllowlist" value="api.github.com, docs.internal.local, staging-db.internal">
 
         <label class="field-lbl" for="fwTool">Tool Name</label>
         <select id="fwTool" class="input">
