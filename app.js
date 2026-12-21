@@ -1,6 +1,7 @@
 import { inspectToolCall, DEFAULT_POLICY } from './engine/policyFirewall.js';
 import { SWARM_SCENARIOS, executeSwarmRun } from './engine/orchestrator.js';
 import { runLiveAgentCheck } from './engine/liveAdapter.js';
+import { auditAgentManifest } from './engine/agenticAudit.js';
 
 const state = {
   scenarioId: 'promptInjectionExfil',
@@ -190,6 +191,17 @@ document.querySelectorAll('[data-fw]').forEach(btn => {
     $('fwArgs').value = JSON.stringify(p.args, null, 2);
     runFirewallSandbox();
   });
+});
+
+$('auditManifestBtn')?.addEventListener('click', async () => {
+  const out = $('fwResult');
+  try {
+    const manifest = await (await fetch('./agent-manifest.json')).json();
+    const res = auditAgentManifest(manifest);
+    out.innerHTML = `<div class="finding-ok"><strong>OPEN AGENTIC WEB MANIFEST: ${esc(res.verdict)} (Trust ${res.trustScore}/100)</strong><br>Networks: ${res.networksCount} · Peer Policy: ${esc(res.peerMode)} · Conforms to MVP 0.3 (<code>agent-manifest.json</code> + <code>veriswarm_firewall.network.json</code>).</div>`;
+  } catch (e) {
+    out.innerHTML = `<div class="finding-item">Manifest audit error: ${esc(e.message)}</div>`;
+  }
 });
 
 $('exportTraceBtn').addEventListener('click', () => {

@@ -1,0 +1,77 @@
+{
+  "brand": "VeriSwarm Open Agentic Web Trust Firewall",
+  "networks": [
+    {
+      "name": "veriswarm_trust_firewall",
+      "front_man": "trust_auditor_front",
+      "hocon": "./veriswarm_firewall.network.json",
+      "description": "Inspect peer agent-manifest.json files, enforce sly_data private-context boundaries, block prompt injection and secret leaks, and run time-travel checkpoint replays directly in the browser.",
+      "tags": [
+        "open-agentic-web",
+        "trust-and-safety",
+        "policy-firewall"
+      ],
+      "sample_queries": [
+        "Audit a peer agent-manifest.json for open peer_policy risks and secret leaks.",
+        "Inspect a proposed http.post tool call against the domain allowlist and DLP rules.",
+        "Simulate a prompt-injection exfiltration attack and recover via checkpoint replay."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Zero-trust default: only contacts explicit HTTPS peer manifests approved by the visitor via consent card, and strips private sly_data secrets before cross-origin calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "veriswarm_trust_firewall",
+    "front_man": "trust_auditor_front",
+    "available": false,
+    "reason": "Static browser-native trust runtime hosted on GitHub Pages with BYOK LLM routing."
+  },
+  "theme": {
+    "primary": "#06b6d4"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "veriswarm_trust_firewall",
+        "front_man": "trust_auditor_front",
+        "aliases": [
+          "veriswarm_trust_firewall",
+          "trust_auditor_front"
+        ],
+        "url": "veriswarm_trust_firewall"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "inspect_tool_call",
+      "audit_peer_manifest",
+      "run_checkpoint_replay"
+    ]
+  }
+}

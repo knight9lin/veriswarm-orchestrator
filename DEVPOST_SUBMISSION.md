@@ -1,27 +1,32 @@
-# Zyrelyx Global AI Hackathon 2026 — Devpost Submission Copy (`VeriSwarm`)
+# Open Agentic Web Challenge — Devpost Submission (`VeriSwarm`)
 
-- **Hackathon URL**: https://zyrelyx-global-ai-hackathon.devpost.com/
-- **Deadline**: December 31, 2026
-- **Prize Pool**: $15,000 Cash
+- **Hackathon URL**: https://cognizant-agenticweb.devpost.com/
+- **Deadline**: January 11, 2027, 16:00 UTC (`2027-01-12 00:00 GMT+8` 北京时间)
+- **Prize Pool**: $10,000 Cash ($5,000 1st / $3,000 2nd / $2,000 3rd) + Mozilla Otari Credits
 - **Project Name**: `VeriSwarm`
-- **Tagline (<= 60 chars)**: `Policy firewall, budget circuit breaker & replay for agents.`
-- **Live Demo URL**: `https://knight9lin.github.io/veriswarm-orchestrator/`
-- **GitHub Repo URL**: `https://github.com/knight9lin/veriswarm-orchestrator`
-- **Built With Tags**: `javascript`, `ai-agents`, `multi-agent`, `security`, `dag`, `nodejs`, `html5`, `css3`
+- **Tagline (<= 60 chars)**: `Browser trust firewall & replay guard for open agentic sites.`
+- **Live Site URL**: `https://knight9lin.github.io/veriswarm-orchestrator/`
+- **Published Manifest URL**: `https://knight9lin.github.io/veriswarm-orchestrator/agent-manifest.json`
+- **GitHub Repo (MIT License)**: `https://github.com/knight9lin/veriswarm-orchestrator`
+- **Built With Tags**: `javascript`, `open-agentic-web`, `agent-manifest`, `html5`, `css3`, `nodejs`, `security`, `llm`
 
 ---
 
-## Devpost Story (Copy-Paste Ready)
+## Devpost Story (Plain, Grounded Engineering Write-Up)
 
-### Inspiration
-Teams love building autonomous multi-agent prototypes, yet almost none trust them with real production databases, webhooks, or cloud budgets. Relying purely on "ask an LLM to be careful" fails against indirect prompt injection, accidental `DROP TABLE` migrations, and infinite retry loops. We built **VeriSwarm** to put a **deterministic engineering safety layer** around autonomous multi-agent DAGs.
+### Why I built VeriSwarm
+The Open Agentic Web lets a visitor's browser load agent networks from any public site using plain HTTPS, CORS, and a portable `agent-manifest.json`. That open design solves lock-in, but it immediately raises a practical security question: what stops an untrusted peer site or a poisoned page result from tricking a visitor's local agent into leaking API keys, ignoring domain allowlists, running destructive commands, or burning through the visitor's BYOK budget in a retry loop?
+
+VeriSwarm is a browser-native trust boundary and checkpoint replay debugger built specifically around the Open Agentic Web MVP 0.3 specification.
 
 ### What it does
-VeriSwarm is a multi-agent execution orchestrator with three core production primitives:
-1. **Deterministic Tool-Call Policy Firewall**: Intercepts every proposed tool call before side effects occur, enforcing DLP secret detection (`sk-...`, `AKIA...`, `.env`), destructive SQL prevention (`DROP`, `TRUNCATE`, unscoped `DELETE`), shell safety (`rm -rf`, `curl | sh`), prompt-injection override signatures, and egress host allowlists.
-2. **Pre-Execution Budget Circuit Breaker**: Tracks per-node token & USD cost across the swarm and automatically halts runaway retry loops before they breach a configurable budget cap.
-3. **Checkpoint Time-Travel Replay**: When any agent node is intercepted, VeriSwarm freezes the DAG cleanly, lets operators inspect the exact payload + matched policy rules (`POL-INJ-01`, `POL-SEC-02`, `POL-SQL-03`, `POL-BUD-00`), apply a guardrail patch, and replay from that checkpoint without restarting upstream agents.
-4. **Live Playground + BYOK LLM Mode**: Judges can both step through 3 built-in production failure/recovery runs, test arbitrary malicious/safe JSON tool calls in the live Firewall Sandbox, export structured Audit Trace JSON, or plug in any OpenAI-compatible API key to test live LLM tool proposals.
+1. **Conforming Open Agentic Website**: Publishes a machine-readable `agent-manifest.json`, resolved `veriswarm_firewall.network.json` (3 cooperating agents: `trust_auditor_front`, `policy_inspector_agent`, and `replay_patch_agent` with explicit `sly_data` upstream allow rules), `links.json`, and browser-local `site-actions.js`.
+2. **Manifest & Peer-Policy Auditor (`engine/agenticAudit.js`)**: Checks published manifests for missing MVP §3.3 network fields, plain-HTTP URLs, unresolved `${...}` substitutions, hardcoded keys, and overly open `peer_policy` / wildcard `allowed_peers`.
+3. **Deterministic Pre-Execution Policy Firewall (`engine/policyFirewall.js`)**: Inspects candidate tool calls in under 1 millisecond before execution — blocking prompt-injection overrides (`POL-INJ-01`), credential/secret DLP leaks (`POL-SEC-02`), destructive SQL (`POL-SQL-03`), piped shell execution (`POL-SH-04`), and non-allowlisted egress domains (`POL-NET-05`).
+4. **Budget Circuit Breaker & Time-Travel Checkpoint Replay**: Halts runaway retry loops before they exceed the visitor's dollar cap, then lets developers patch the halted node and replay strictly from that checkpoint without re-paying for upstream steps.
+5. **Browser BYOK Live LLM Mode**: Visitors can plug in their own OpenAI-compatible or Mozilla Otari endpoint and key (held only in browser memory, never sent to a third-party server) to test real LLM tool proposals through the firewall live.
 
-### How we built it
-Pure modular ES JavaScript (`engine/policyFirewall.js`, `engine/orchestrator.js`, `engine/liveAdapter.js`), zero external runtime dependencies, and a full automated `node --test` verification suite (`tests/veriswarm.test.mjs`) covering every policy rule, circuit breaker threshold, and time-travel replay path.
+### How it was built and verified
+- Built with zero runtime dependencies (modular ES JavaScript, HTML5, CSS3) so the entire runtime runs directly inside any browser on static GitHub Pages hosting with CORS enabled.
+- Verified with automated `node --test` unit tests (`tests/veriswarm.test.mjs`, 5/5 passing) covering prompt injection, secret exfiltration, SQL/shell blocking, budget circuit breaking, time-travel replay recovery, and Open Agentic Web `agent-manifest.json` conformance checks.
+- Also ships with a standalone terminal verifier (`node cli.mjs --scenario promptInjectionExfil --replay`) for CI pipelines.
